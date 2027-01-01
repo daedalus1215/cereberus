@@ -47,7 +47,7 @@ export class PasswordRepositoryImpl {
 
     if (query && query.trim().length > 0) {
       qb.andWhere(
-        "(password.name LIKE :query OR password.username LIKE :query OR password.url LIKE :query OR password.notes LIKE :query)",
+        "(password.name ILIKE :query OR password.username ILIKE :query OR password.url ILIKE :query OR password.notes ILIKE :query)",
         { query: `%${query}%` },
       );
     }
