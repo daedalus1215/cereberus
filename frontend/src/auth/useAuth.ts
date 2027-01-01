@@ -108,15 +108,14 @@ export const useAuthProvider = () => {
 
   const register = useCallback(
     async (username: string, password: string): Promise<boolean> => {
-      try {
-        await api.post("/users/register", {
-          username,
-          password,
-        });
-        return true;
-      } catch {
-        return false;
-      }
+      // Errors propagate on purpose: the register page shows the server's
+      // message (validation details, duplicate username) instead of a
+      // generic guess.
+      await api.post("/users/register", {
+        username,
+        password,
+      });
+      return true;
     },
     [],
   );

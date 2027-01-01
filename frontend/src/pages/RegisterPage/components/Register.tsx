@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import styles from "./Register.module.css";
 import { Logo } from "../../../components/Logo/Logo";
 
@@ -23,12 +24,17 @@ export const Register: React.FC<RegisterProps> = ({ onRegister }) => {
     }
 
     try {
-      const success = await onRegister(username, password);
-      if (!success) {
-        setError("Registration failed. Username might be taken.");
-      }
-    } catch {
-      setError("An error occurred during registration");
+      await onRegister(username, password);
+    } catch (err) {
+      // Show what the server actually said (validation details, "Username
+      // already exists", …) instead of guessing at the cause.
+      const message = axios.isAxiosError(err)
+        ? err.response?.data?.message
+        : undefined;
+      setError(
+        (Array.isArray(message) ? message.join("; ") : message) ||
+          "Could not reach the server. Check your connection and try again.",
+      );
     }
   };
 
