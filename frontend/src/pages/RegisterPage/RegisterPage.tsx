@@ -8,18 +8,15 @@ export function RegisterPage() {
   const navigate = useNavigate();
   const { register, isAuthenticated } = useAuth();
 
+  // No catch here: the error must reach Register.tsx, which shows the
+  // server's message (validation details, duplicate username). Swallowing
+  // it left the form silent or guessing at the cause.
   const handleRegister = async (username: string, password: string) => {
-    try {
-      const success = await register(username, password);
-      if (success) {
-        navigate("/login", { replace: true });
-      }
-      return success;
-    } catch (error) {
-      console.error(error)
-      console.error("Registration error: Account creation failed");
-      return false;
+    const success = await register(username, password);
+    if (success) {
+      navigate("/login", { replace: true });
     }
+    return success;
   };
 
   React.useEffect(() => {
