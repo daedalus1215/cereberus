@@ -55,9 +55,12 @@ export const configureApiForTauri = (
 // Request interceptor
 api.interceptors.request.use(
   (config) => {
-    // Add /api prefix to all requests except those that already have it
+    // Add /api prefix to all requests except those that already have it.
+    // Callers may or may not lead the path with a slash; the joined URL must
+    // not carry a double slash, which the router 404s on. (Production nginx
+    // merges slashes and hides this; the dev proxy does not.)
     if (!config.url?.startsWith("/api")) {
-      config.url = `/api/${config.url}`;
+      config.url = `/api/${config.url?.replace(/^\//, "")}`;
     }
 
     const token = tokenStorage.getToken();
